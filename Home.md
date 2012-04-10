@@ -1,1 +1,3 @@
-Welcome to the juxta-service wiki!
+# Juxta Desktop Wiki Home
+
+* [Juxta Web Service API](wiki/JuxtaWebServiceApi)
