@@ -1,3 +1,3 @@
 # Juxta Web Service Wiki Home
 
-* [Juxta Web Service API](wiki/JuxtaWebServiceApi)
+* [Juxta Web Service API](wiki/API-Documentation)
