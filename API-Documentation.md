@@ -22,10 +22,14 @@ If the post is a muitipart/form, it is required to have three parts:
 * /source/{id}?range=0,100 (GET) - range is optional
 * /source/{id} (DELETE)
 
-## Parsing Templates
+## XSLT files
  
 * content types: application/json text/xml
-* /template (POST) - returns list of template ids
+* /xslt (GET) - returns a json list of XSLT files
+    [{"name":"Lenore. by G. A. Burger-transform","id":307,"workspaceId":2}
+
+
+
 
 Code:
 
