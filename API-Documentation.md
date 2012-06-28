@@ -22,31 +22,6 @@ If the post is a muitipart/form, it is required to have three parts:
 * /source/{id}?range=0,100 (GET) - range is optional
 * /source/{id} (DELETE)
 
-## Source Revision Sets
-
-* content types: application/json, text/html
-* /source/{id}/revision (GET/POST)
-
-Code:
-
-    GET
-    [ 
-       {"name": "rev1", "sourceId": 1, "revisionIndexes": [10,34] } ,
-       {"name": "rev2", "sourceId": 1, "revisionIndexes": [0,1,2,3,4,5] } 
-    ]
-    
-    POST
-    {
-        "name": "some",
-        "sourceId": "88",
-        "revisionIndexes": [0,1]
-    }
-
-* /source/{id}/revision/{id} (DELETE/PUT)
-
-Put accepts the same format json as POST, and will update the revision set matching the id with
-the information contained in the json data.
-
 ## Parsing Templates
  
 * content types: application/json text/xml
