@@ -8,31 +8,16 @@
 If json is posted to this URL, the expected format is:
     
     [ 
-       {name: 'name', type: 'xml|txt|url', data: 'data'}
+       {name: 'name', type: 'raw|url', contentType: 'txt|xml', data: 'data'}
     ]
-    For type: txt, data contains the raw text data for the source.
-    For type: xml, data contains the raw xml data for the source.
+    For type: raw, data contains the raw content (xml or plain text) for the source.
     for type: url, data contains a url that will be spidered for content to make a source.
 
-If the post is a muitipart/form, it is required to have at least two parts. They are either:
-
-    jsonHeader = 
-    { 
-      sourceName: 'sample.xml',
-      contentType = 'text/xml'
-    }
-    
-    sourceFile = a file to be uploaded as a source.
-
-or
+If the post is a muitipart/form, it is required to have three parts:
 
     sourceName: 'name.xml',
     contentType: 'text/xml'.
     sourceFile: a file to uploaded as source
-
-
-NOTE: The multipart form may contain 3 parts. If so, the third will be jsonData.
-It must contain data as detailed in the json post example above.
 
 * /source/{id}?range=0,100 (GET) - range is optional
 * /source/{id} (DELETE)
