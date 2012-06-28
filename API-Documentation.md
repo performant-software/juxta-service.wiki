@@ -26,26 +26,22 @@ If the post is a muitipart/form, it is required to have three parts:
  
 * content types: application/json text/xml
 * /xslt (GET) - returns a json list of XSLT files
-    [{"name":"Lenore. by G. A. Burger-transform","id":307,"workspaceId":2}
 
-
-
+Response Format:
+    
+    [ 
+       {"name":"Lenore. by G. A. Burger-transform","id":307,"workspaceId":2}
+    ]
+    
+* /xslt (POST) - Create an XSLT file:
 
 Code:
 
     { 
-      name: "tei", 
-      root: { uri: "*", prefix: "*", localName: "TEI" }, 
-      tagAction: 
-        [ 
-          { tag: {namespaceUri: "*", namespacePrefix: "*", localName: "div"}, action: "INCLUDE"}, 
-          { tag: {namespaceUri: "*", namespacePrefix: "tei", localName: "header"}, action: "EXCLUDE"}, 
-        ] 
+      name: "template_name", 
+      xslt: "xslt_code", 
     }
     
-    - OR -
-    
-    An xml document matching the format of juxta desktop parse template
 
  * /template/{id} (GET, PUT, DELETE)
 
