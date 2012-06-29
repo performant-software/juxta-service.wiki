@@ -238,6 +238,24 @@ JSON Format:
       ]
     }
 
+* /set/{id} (PUT) - Update status and/or rename a comparison set.
+    
+JSON Format:
+    { "name": "newName", "status": "newStatus" }
+       where newStatus can be: NOT_COLLATED, COLLATED, ERROR
+
+* /set/{id}/add (POST) - Add witnesses to a comparions set.
+
+JSON Format:
+
+    [wit_id_1, wit_id_2]
+
+* /set/{id}/delete (POST) - Delete the specified witnesses from a set.
+
+JSON Format:
+
+    [wit_id_1, wit_id_2]
+
 ## JXT Import
 
 Note that these calls first require an empty comparison set to be created with the above API.
