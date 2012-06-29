@@ -174,27 +174,69 @@ JSON Format:
 A comparison set is a collection of witnesses that will be collated.
 
 * content type: application/json
-* /set (POST) - returns id of new set
+* /set (POST) - Create a new comparison set and return its ID
 
-Code:
+JSON format:
 
-    Creates the initial comparison set with the specified base text
-    This also creates a default tokenizer configuration
     {
       name: 'damozel',
       witnesses: [ 120, 125, 342 ],
-      baseWitnessId: 120
     }
 
-* /set (GET) 
+* /set (GET) - Get a list of all available comparison sets. 
 
-Code:
+JSON Format:
 
     [
-       {id: 1, name: "damozel"}, {id: 2, name: "welcome"}
+      {
+        "name": "damozel",
+        "status": "COLLATED",
+        "created": "06/27/2012 11:43:22",
+        "updated": "06/27/2012 11:45:42",
+        "id": 98,
+        "workspaceId": 2
+      }
     ]
 
-* /set/{id} (GET, PUT, DELETE) 
+* /set/{id} (DELETE) delete a comparison set. Note that witnesses included in this set will NOT be deleted.
+* /set/{id} (GET) - Get details of a specific set 
+
+JSON Format:
+
+    {
+      "name": "test",
+      "status": "COLLATED",
+      "created": "Jun 27, 2012 11:43:22 AM",
+      "updated": "Jun 27, 2012 11:45:42 AM",
+      "id": 98,
+      "workspaceId": 2,
+      "witnesses": [
+        {
+            "name": "witness_1",
+            "xsltId": 305,
+            "sourceId": 162,
+            "created": "Jun 27, 2012 11:43:13 AM",
+            "fragmentRange": {
+                "start": 0,
+                "end": 0
+            },
+            "id": 513,
+            "workspaceId": 2
+        },
+        {
+            "name": "witness_s",
+            "xsltId": 304,
+            "sourceId": 162,
+            "created": "Jun 27, 2012 11:43:09 AM",
+            "fragmentRange": {
+                "start": 0,
+                "end": 0
+            },
+            "id": 512,
+            "workspaceId": 2
+        }
+      ]
+    }
 
 ## JXT Import
 
@@ -213,6 +255,7 @@ Code:
 * /import/{id}/cancel (POST) - Cancel import in progress
 
 ## Tokenizer
+
 * content-type: application/json
 * /set/{setId}/tokenize (POST)
 * /set/{setId}/tokenizer/status (GET)
