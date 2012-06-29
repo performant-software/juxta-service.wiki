@@ -286,7 +286,7 @@ JSON Format:
 
 ## Import Comparison Set
 
-This API is used to import sources, XSLT, witnesses and comparions set information from a source. The source can either be a Juxta Desktop .JXT file or an XML file encoded with TEI Parallel Segmentation.
+This API is used to a comparison set including all sources, witnesses and XSLT from a single source. The source can either be a Juxta Desktop .JXT file or an XML file encoded with TEI Parallel Segmentation.
 
 * /import (POST) - Begin the import process and return the ID of the set that will contain the results. This call accepts two types of post; TEI Parallel Segmented imports use application/json and .JXT imports use multipart/form  
 
@@ -387,8 +387,9 @@ JSON Format:
 
 ## Annotations
 
-* content types: application/json (just the ranges), text/html (ranges + text), application/xml (TEI P5)
+An annotation is any named markup on a text. It consists of a qualified name and a range.
 
+* content types: application/json, text/html 
 * /set/{id}/witness/{id}/annotation?filter=juxta&range=100,200&content=yes (GET)
 
 Code:
@@ -419,6 +420,8 @@ Code:
 * /set/{id}/witness/{id}/annotation/{id} (DELETE)
 
 ## Alignments
+
+An alignment is a set of two related annotations.
 
 * content type: application/json
 * /set/{id}/alignment (POST)
