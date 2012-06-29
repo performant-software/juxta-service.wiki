@@ -1,5 +1,36 @@
 # Juxta Web Service API
 
+## Workspaces
+
+Workspaces are similar to directories on a filesystem; they store all data related to a collation. By default, there is one workspace named public. Others can be created with the POST described below. All requests to the service API may optionally include a workspace. If one is not present, the default public workspace will be used. Workspaces are placed in the first segment of the URL following juxta. Examples:
+
+    http://127.0.0.1:8182/juxta/source : contains no workspace information. It will return all sources in the public workspace.
+    http://127.0.0.1:8182/juxta/audrey/source : contains the workspace 'audrey'. It will return all sources in this workspace only.
+
+* content types: application/json
+* /workspace (GET) - gets a list of all workspaces.
+
+JSON Format:
+    
+    [
+       {"id":1,"name":"public","description":"Default public workspace"},          
+       {"id":2,"name":"audrey","description":"Private workspace for user"}
+    ]
+
+* /workspace/{id} (GET) - Get the JSON describing a single workspace.
+
+JSON Format:
+
+    {"id":1,"name":"public","description":"Default public workspace"}
+
+* /workspace (POST) - Create a new workspace.
+
+JSON Format:
+
+    {"name":"ws_name","description":"dw_description"}
+
+* /workspace/{id} (DELETE) - Delete a workspace and all of its content.
+
 ## Sources
 
 * content types: application/json, multipart/form
@@ -19,9 +50,30 @@ If the post is a muitipart/form, it is required to have three parts:
     contentType: 'text/xml'.
     sourceFile: a file to uploaded as source
 
-* /source/{id} (PUT) - Payload is multipart/form with the following parts: sourceFile, sourceName and parallelSegmented. The first to are self explanatory. The parallelSegmented is a flag that tells the service that this source is encoded with TEI Parallel Segmentation. This update will regenerated all witnesses and comparison sets that were originally extracted.
-* /source/{id}?range=0,100 (GET) - range is optional
-* /source/{id} (DELETE)
+* /source/{id} (PUT) - Payload is multipart/form with the following parts: sourceFile, sourceName and parallelSegmented. The first two are self explanatory. The parallelSegmented is a flag that tells the service that this source is encoded with TEI Parallel Segmentation. When set, all witnesses will be re-extracted from the source.
+* /source/{id}/status (GET) - When a TEI Parallel Segmented source is updated, all witnesses will be regenerated asynchronously. Use this method to check the status of this process. 
+
+Response Format:
+
+    { 
+       started: "07/04/2011 10:00:23",
+       finished: "Date stamp |  NULL",
+       note: "some sort of status message",
+       status: "PENDING | PROCESSING | COMPLETE | CANCEL_REQUESTED | CANCELED | FAILED"
+    }
+
+* /source/{id}/cancel (POST) - Cancel the process described above.
+* /source/{id}[.txt|.json]?range=0,100 (GET) - .txt or .json are option, and are used to explicitly control the response format. Range is optional, and controls how much of the source is returned. The response is either the plain text content of the source or a JSON object, depending upon the url extension or accepts setting of the request.
+
+JSON Format:
+
+    {
+       name: 'src_name',
+       type: 'xml|txt',
+       content: 'src_content'
+    }
+
+* /source/{id} (DELETE) - Remove the specified source from the system.
 
 ## XSLT files
  
