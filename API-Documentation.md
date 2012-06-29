@@ -274,55 +274,61 @@ Code:
 
 ## Tokenizer
 
+Before a set can be collated, all witnesses must be tokenized. Use this API to do so.
+
 * content-type: application/json
-* /set/{setId}/tokenize (POST)
-* /set/{setId}/tokenizer/status (GET)
+* /set/{setId}/tokenize (POST) - Begin the tokenization process.
+* /set/{setId}/tokenizer/status (GET) - Check the status of a tokenization task
 
-Code:
+JSON Format:
 
-     { started: "07/04/2011 10:00:23",
+     { 
+       started: "07/04/2011 10:00:23",
        finished: "Date stamp |  NULL",
        note: "some sort of status message",
        status: "PENDING | PROCESSING | COMPLETE | CANCEL_REQUESTED | CANCELED | FAILED"
-    }
+     }
 
-
-* /set/{setId}/tokenizer/cancel (POST)
+* /set/{setId}/tokenizer/cancel (POST) - Cancel an in-progress tokenization
 
 ## Collator
 
 * content type: application/json
-* /set/{setId}/collator  (POST/GET)
+* /set/{setId}/collator  (POST/GET) - Create/retrieve the collation settings for a set.
 
-Code:
+JSON Format:
 
-    NOTE: all are optional
-      {
-         filterWhitespace: 'yes',
-         filterPunctuation: 'yes',
-         filterCase: 'no',
-         maxRefinements: 2,
-         refinementThreshold: 5
-      }
+    {
+      "id": 135,
+      "filterWhitespace": true,
+      "filterPunctuation": true,
+      "filterCase": true,
+      "hyphenationFilter": "INCLUDE_ALL"
+    }
+    where hyphenationFilter can be: 
+       INCLUDE_ALL - All hyphenation will be included in the collation
+       FILTER_LINEBREAK - Hyphenation followed by a linefeed will be ignored 
+       FILTER_ALL - All hyphenation will be ignored
 
-* /set/{setId}/collate (POST)  
-* /set/{setId}/collator/status (GET)
+* /set/{setId}/collate (POST) - Begin the collation process
+* /set/{setId}/collator/status (GET) - Check the status of an in-progress collation
 
-Code:
+JSON Format:
 
-     { started: "07/04/2011 10:00:23",
+     { 
+       started: "07/04/2011 10:00:23",
        finished: "Date stamp |  NULL",
        note: "some sort of status message",
        status: "IDLE | PENDING | PROCESSING | FAILED | CANCELED | COMPLETE"
-    }
+     }
 
-
-* /set/{setId}/collate/cancel (POST)
+* /set/{setId}/collate/cancel (POST) - Cancel an in-progress collation
 
 ## Comparison Set Visualizations
+
 * content types: text/html
 * /set/{setId}/view?mode=heatmap&base=3 (GET)
-*  /set/{setId}/view?mode=sidebyside&witnesses=1,3 (GET)
+* /set/{setId}/view?mode=sidebyside&witnesses=1,3 (GET)
 
 Only available after the set has been tokenized and collated.
 
