@@ -65,7 +65,7 @@ Response Format:
     }
 
 * /source/{id}/cancel (POST) - Cancel the process described above.
-* /source/{id}[.txt|.json]?range=0,100 (GET) - .txt or .json are option, and are used to explicitly control the response format. Range is optional, and controls how much of the source is returned. The response is either the plain text content of the source or a JSON object, depending upon the url extension or accepts setting of the request.
+* /source/{id}?range=0,100 (GET) - Range is optional, and controls how much of the source is returned. The response is either the plain text content of the source or a JSON object, depending upon the url extension or accepts setting of the request.
 
 JSON Format:
 
@@ -78,6 +78,8 @@ JSON Format:
 * /source/{id} (DELETE) - Remove the specified source from the system.
 
 ## XSLT files
+
+**NOTE:** XSLT files are used to prepare a source from an XML witness. Each XSLT file is associated with one witness. TEI Parallel Segmented sources are the exception to this rule. One XSLT file is used for all witnesses extracted from the parallel segmentation.
  
 * content types: application/json text/xml
 * /xslt (GET) - returns a json list of XSLT files
@@ -88,7 +90,7 @@ Response Format:
        {"name":"Lenore. by G. A. Burger-transform","id":307,"workspaceId":2}
     ]
     
-* /xslt (POST) - Create an XSLT file:
+* /xslt (POST) - Create an XSLT file. Response is the ID of the newly created XSLT resource.
 
 JSON Format:
 
@@ -98,7 +100,7 @@ JSON Format:
     }
     
 
-* /xslt/{id} (PUT)
+* /xslt/{id} (PUT) - Update the XSLT code for a specific resource.
 
 JSON Format:
 
@@ -124,9 +126,43 @@ Code:
 
 ## Witness
 
-
 * content types: text/plain, application/xml
-* /witness/{id}?range=100,200 (GET, DELETE)
+* /witness (GET) - Get a list of witnesses.
+
+JSON Format:
+
+    [
+      {
+        "name": "Lenore. by G. A. Burger",
+        "xsltId": 307,
+        "sourceId": 296,
+        "created": "06/28/2012 09:38:23",
+        "id": 515,
+        "workspaceId": 2
+      },
+      {
+        "name": "namespace2",
+        "xsltId": 306,
+        "sourceId": 243,
+        "created": "06/27/2012 13:31:46",
+        "updated": "06/28/2012 17:03:09",
+        "id": 514,
+        "workspaceId": 2
+      }
+    ]   
+
+* /witness/{id}?range=100,200 (GET) - Range is optional. Returns the plain text content of a witness.
+* /witness/{id} (PUT) - Used to rename a witness.
+
+JSON Format:
+
+    { name: 'new_name'}
+
+* /witness/{id}/copy_settings (POST) - copy the preparation settings from one witness to another. The XSLT from the source witness will be copied to the destination. The destination witness will be re-prepared from the source using the new settings.
+
+JSON Format:
+
+    { from: 'src_witness_id', to: 'dest_witness_id'}
 
 ## Comparison Sets 
 
