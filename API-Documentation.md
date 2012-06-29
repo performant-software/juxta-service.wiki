@@ -35,6 +35,8 @@ JSON Format:
 
 ## Sources
 
+Sources are the raw materials of the system. They can be added, edited and deleted. When a source is edited, all witnesses prepared from it will be regenerated. When a source is deleted, all derived witnesses will also be deleted.
+
 * content types: application/json, multipart/form
 * /source POST  - returns a json array of source IDs created
 
@@ -53,7 +55,7 @@ If the post is a muitipart/form, it is required to have three parts:
     sourceFile: a file to uploaded as source
 
 * /source/{id} (PUT) - Payload is multipart/form with the following parts: sourceFile, sourceName and parallelSegmented. The first two are self explanatory. The parallelSegmented is a flag that tells the service that this source is encoded with TEI Parallel Segmentation. When set, all witnesses will be re-extracted from the source.
-* /source/{id}/status (GET) - When a TEI Parallel Segmented source is updated, all witnesses will be regenerated asynchronously. Use this method to check the status of this process. 
+* /source/{id}/status (GET) - When a source is updated, all witnesses prepared from it will be recreated asynchronously. Use this method to check the status of this process.
 
 Response Format:
 
@@ -79,7 +81,7 @@ JSON Format:
 
 ## XSLT files
 
-**NOTE:** XSLT files are used to prepare a source from an XML witness. Each XSLT file is associated with one witness. TEI Parallel Segmented sources are the exception to this rule. One XSLT file is used for all witnesses extracted from the parallel segmentation.
+XSLT files are used to prepare a source from an XML witness. Each XSLT file is associated with one witness. Updating the XSLT content will regenerate the associated witness. TEI Parallel Segmented sources are an exception: one XSLT file is used for all witnesses extracted from the parallel segmentation. Editing it will regenerate all witnesses. 
  
 * content types: application/json text/xml
 * /xslt (GET) - returns a json list of XSLT files
@@ -126,6 +128,8 @@ Code:
 
 ## Witness
 
+Witnesses are the final documents to be collated. They have been prepared from raw sources and cannot be edited, only renamed and deleted.
+
 * content types: text/plain, application/xml
 * /witness (GET) - Get a list of witnesses.
 
@@ -152,6 +156,7 @@ JSON Format:
     ]   
 
 * /witness/{id}?range=100,200 (GET) - Range is optional. Returns the plain text content of a witness.
+* /witness/{id} - (DELETE) - Delete a witness from the system.
 * /witness/{id} (PUT) - Used to rename a witness.
 
 JSON Format:
@@ -166,6 +171,7 @@ JSON Format:
 
 ## Comparison Sets 
 
+A comparison set is a collection of witnesses that will be collated.
 
 * content type: application/json
 * /set (POST) - returns id of new set
