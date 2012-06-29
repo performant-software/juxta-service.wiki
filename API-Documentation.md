@@ -102,11 +102,11 @@ JSON Format:
     }
     
 
-* /xslt/{id} (PUT) - Update the XSLT code for a specific resource.
+* /xslt/{id} (PUT) - Update the XSLT code for a specific resource. **IMPORTANT:** For XSLT files associated with TEI Parallel segmented sources, be sure to set the 'tei_ps' flag to true. It will cause all witnesses to be extracted from the source using the new settings. Failing to do so will yield unexpected results. 
 
 JSON Format:
 
-    { xslt: "xslt_code" }
+    { xslt: "xslt_code", tei_ps: 'true|false' }
 
 * /xslt/{id} (GET, DELETE )
 
