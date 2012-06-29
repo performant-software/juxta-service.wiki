@@ -19,6 +19,7 @@ If the post is a muitipart/form, it is required to have three parts:
     contentType: 'text/xml'.
     sourceFile: a file to uploaded as source
 
+* /source/{id} (PUT) - Payload is multipart/form with the following parts: sourceFile, sourceName and parallelSegmented. The first to are self explanatory. The parallelSegmented is a flag that tells the service that this source is encoded with TEI Parallel Segmentation. This update will regenerated all witnesses and comparison sets that were originally extracted.
 * /source/{id}?range=0,100 (GET) - range is optional
 * /source/{id} (DELETE)
 
