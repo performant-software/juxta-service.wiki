@@ -282,20 +282,24 @@ JSON Format:
         "id": "98",
         "name": "example set"
       }
-   ]
+    ]
 
-## JXT Import
+## Import Comparison Set
 
-Note that these calls first require an empty comparison set to be created with the above API.
+This API is used to import sources, XSLT, witnesses and comparions set information from a source. The source can either be a Juxta Desktop .JXT file or an XML file encoded with TEI Parallel Segmentation.
 
-* /import (POST) 
+* /import (POST) - Begin the import process and return the ID of the set that will contain the results. This call accepts two types of post; TEI Parallel Segmented imports use application/json and .JXT imports use multipart/form  
 
-Code:
+JSON Format:
 
-    This post must be a multipart/mixed body. 
-    One part is named jxtFile and contains the file to be uploaded.
-    The other part is a text field named 'setName' which contains the name for the new set.
-    The response will be the ID of the set that will contain the imported data.
+    { setName: 'newSetName', teiSourceId: 11 }
+    where teiSourceId is the ID of an existing source encoded with TEI Parallel Segmentation.
+
+Multipart/form Format:
+
+    This type of request requires two parts:
+       jxtFile - contains the file to be imported.
+       setName - the name for the new set.
 
 * /import/{id}/status (GET) - Get status of import process
 * /import/{id}/cancel (POST) - Cancel import in progress
