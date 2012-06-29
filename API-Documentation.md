@@ -256,6 +256,34 @@ JSON Format:
 
     [wit_id_1, wit_id_2]
 
+## Usage reports
+
+Use this API to track usage of a specific resource. It will return a JSON array containing all of the other resources that are related to the target. As an example, a usage report on a source would include all witnesses that were prepared from it as well as all comparison sets that contain these witnesses. 
+
+* content types: application/json
+* /{type}/{id}/usage (GET) get the usage report for a specific instance of a resource type. Acceptable types are SOURCE, WITNESS, SET.
+
+JSON Format:
+
+    Example of a source usage request
+    [
+      {
+        "type": "WITNESS",
+        "id": "512",
+        "name": "witness1"
+      },
+      {
+        "type": "WITNESS",
+        "id": "513",
+        "name": "witness2"
+      },
+      {
+        "type": "COMPARISON_SET",
+        "id": "98",
+        "name": "example set"
+      }
+   ]
+
 ## JXT Import
 
 Note that these calls first require an empty comparison set to be created with the above API.
@@ -292,6 +320,8 @@ JSON Format:
 * /set/{setId}/tokenizer/cancel (POST) - Cancel an in-progress tokenization
 
 ## Collator
+
+The final step in the collation pipeline. Once a set has been successfully tokenized, call this API to perform the collation. Once complete, visualizations are available.
 
 * content type: application/json
 * /set/{setId}/collator  (POST/GET) - Create/retrieve the collation settings for a set.
@@ -334,10 +364,12 @@ Only available after the set has been tokenized and collated.
 
 ## QName Filter
 
-* content types: application/json
-* /filter (POST)
+A QName Filter is a named collection of annotation qualified names. It is used to filter the large volume of data that may be returned by the annotation requests that follow.
 
-Code: 
+* content types: application/json
+* /filter (POST) - Create a new filter and return its ID.
+
+JSON Format: 
 
     { 
       name: "tokens", 
