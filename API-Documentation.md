@@ -51,22 +51,19 @@ JSON Format:
 
 * /xslt/{id} (GET, DELETE )
 
-## Transform sources into Witnesses
+## Prepare Witness from Source
 
 * content type: application/json
-* /transform (POST) - returns id of new witness
+* /transform (POST) - Prepare a new witness by applying an XSLT transformation to a source. Returns the ID of the newly prepared witness.
 
 Code:
 
-    { source: 101, template: 221, revision: 1, finalName: 'foo' }
+    { source: 101, xslt: 221, finalName: 'foo' }
     NOTES: 
     finalName is optional; if omitted, the name will default to the name of the source
     document minus the extension
-    
-    revision is optional. If omitted and revisions are present in the source, 
-    the witness will contain no revisions.
-    
-    template is optional. It is not used for text sources. If omitted and source is xml, an 
+        
+    xslt is optional. It is not used for text sources. If omitted and source is xml, an 
     existing default profile will be used. If none can be found, all tags will be accepted
     and no newlines will be added.
 
