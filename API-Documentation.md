@@ -31,6 +31,8 @@ JSON Format:
 
 * /workspace/{id} (DELETE) - Delete a workspace and all of its content.
 
+**NOTE:** For simplicity, the remainder of this document describes the API without a workspace.
+
 ## Sources
 
 * content types: application/json, multipart/form
