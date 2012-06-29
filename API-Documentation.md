@@ -35,7 +35,7 @@ Response Format:
     
 * /xslt (POST) - Create an XSLT file:
 
-Code:
+JSON Format:
 
     { 
       name: "template_name", 
@@ -43,7 +43,13 @@ Code:
     }
     
 
- * /template/{id} (GET, PUT, DELETE)
+* /xslt/{id} (PUT)
+
+JSON Format:
+
+    { xslt: "xslt_code" }
+
+* /xslt/{id} (GET, DELETE )
 
 ## Transform sources into Witnesses
 
