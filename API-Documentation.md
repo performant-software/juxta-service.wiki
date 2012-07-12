@@ -17,7 +17,7 @@ JSON Format:
        {"id":2,"name":"audrey","description":"Private workspace for user"}
     ]
 
-* /workspace/{id} (GET) - Get the JSON describing a single workspace.
+* /workspace/{name} (GET) - Get the JSON describing a single workspace.
 
 JSON Format:
 
@@ -29,7 +29,7 @@ JSON Format:
 
     {"name":"ws_name","description":"dw_description"}
 
-* /workspace/{id} (DELETE) - Delete a workspace and all of its content.
+* /workspace/{name} (DELETE) - Delete a workspace and all of its content.
 
 **NOTE:** For simplicity, the remainder of this document describes the API without a workspace.
 
