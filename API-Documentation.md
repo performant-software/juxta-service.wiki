@@ -265,7 +265,13 @@ Use this API to get basic information about a resource when all you have is its 
 
 JSON Format:
 
-      {"id":8,"name":"frank27.1818.xml","dateCreated":"Jul 13, 2012"}
+      {
+        "id": 37,
+        "workspace": "public",
+        "name": "Frank",
+        "dateCreated": "Jul 16, 2012",
+        "dateModified": "Jul 16, 2012"
+      }
 
 ## Usage reports
 
