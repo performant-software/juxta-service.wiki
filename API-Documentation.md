@@ -256,6 +256,17 @@ JSON Format:
 
     [wit_id_1, wit_id_2]
 
+## Resource info
+
+Use this API to get basic information about a resource when all you have is its id.
+
+* content types: application/json
+* /{type}/{id}/info (GET) get the brief info for the resource. Acceptable types: source, witness, set.
+
+JSON Format:
+
+      {"id":8,"name":"frank27.1818.xml","dateCreated":"Jul 13, 2012"}
+
 ## Usage reports
 
 Use this API to track usage of a specific resource. It will return a JSON array containing all of the other resources that are related to the target. As an example, a usage report on a source would include all witnesses that were prepared from it as well as all comparison sets that contain these witnesses. 
