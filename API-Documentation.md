@@ -133,7 +133,7 @@ Code:
 
 ## Witness
 
-Witnesses are the final documents to be collated. They have been prepared from raw sources and cannot be edited, only renamed and deleted.
+Witnesses are the final documents to be collated. They have been prepared from raw sources and cannot be edited, only renamed, deleted and re-transformed.
 
 * content types: text/plain, application/xml
 * /witness (GET) - Get a list of witnesses.
@@ -263,7 +263,7 @@ JSON Format:
 
 ## Resource info
 
-Use this API to get basic information about a resource when all you have is its id.
+Use this API to get basic information about a resource when all you have is its id. **NOTE**: This call is different from all others. It does not accept a workspace as part of the URL.
 
 * content types: application/json
 * /{type}/{id}/info (GET) get the brief info for the resource. Acceptable types: source, witness, set.
@@ -323,8 +323,12 @@ Multipart/form Format:
        jxtFile - contains the file to be imported.
        setName - the name for the new set.
 
-* /import/{id}/status (GET) - Get status of import process
-* /import/{id}/cancel (POST) - Cancel import in progress
+The response to an import post is a JSON object containing the task ID and the new set ID. 
+
+JSON Response Format:
+
+    { 'setId': 'newSetId', 'taskId': 'import_task_id'}
+    NOTE: pass the taskId to the task API to check the status/cancel the import task.
 
 ## Tokenizer
 
