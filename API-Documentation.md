@@ -388,6 +388,25 @@ JSON Format for available histogram :
     NOTES: Each entry in the data represents a position in the base witness. 
     The number indicates the intensity of change present at that location.
 
+## Diff Fragment
+
+This API is used to retrieve an HTML encoded fragment of text that highlights differences between the base and other witnesses.
+
+* content types: application/json
+* /set/{id}/diff/fragment?base={baseId}&range={to}:{from} - Get the diff fragment data using the specified base and covering the specified range.
+
+JSON Response:
+
+    [{
+        "range": {
+            "start": 19,
+            "end": 29
+        },
+        "witnessName": "welcome2",
+        "typeSymbol": "&#9650;&nbsp;",
+        "fragment": " to Juxta! / <span class='change'>In getting</span> started, you should..."
+    }]
+    Each witness that has a difference relative to the base will have an entry in the array.
 
 ## QName Filter
 
