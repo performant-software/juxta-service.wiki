@@ -334,20 +334,7 @@ JSON Response Format:
 
 Before a set can be collated, all witnesses must be tokenized. Use this API to do so.
 
-* content-type: application/json
-* /set/{setId}/tokenize (POST) - Begin the tokenization process.
-* /set/{setId}/tokenizer/status (GET) - Check the status of a tokenization task
-
-JSON Format:
-
-     { 
-       started: "07/04/2011 10:00:23",
-       finished: "Date stamp |  NULL",
-       note: "some sort of status message",
-       status: "PENDING | PROCESSING | COMPLETE | CANCEL_REQUESTED | CANCELED | FAILED"
-     }
-
-* /set/{setId}/tokenizer/cancel (POST) - Cancel an in-progress tokenization
+* /set/{setId}/tokenize (POST) - Begin the asynchronous tokenization process. Response is a plain text string containing the tokenizer task id. Use this id to check the status/cancel the tokenization task.
 
 ## Collator
 
@@ -370,19 +357,7 @@ JSON Format:
        FILTER_LINEBREAK - Hyphenation followed by a linefeed will be ignored 
        FILTER_ALL - All hyphenation will be ignored
 
-* /set/{setId}/collate (POST) - Begin the collation process
-* /set/{setId}/collator/status (GET) - Check the status of an in-progress collation
-
-JSON Format:
-
-     { 
-       started: "07/04/2011 10:00:23",
-       finished: "Date stamp |  NULL",
-       note: "some sort of status message",
-       status: "IDLE | PENDING | PROCESSING | FAILED | CANCELED | COMPLETE"
-     }
-
-* /set/{setId}/collate/cancel (POST) - Cancel an in-progress collation
+* /set/{setId}/collate (POST) - Begin the asynchronous collation process. Response is a plain text string containing the collation task id. Use this id to check the status/cancel the collation task.
 
 ## Comparison Set Visualizations
 
