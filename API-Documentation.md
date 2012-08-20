@@ -33,6 +33,23 @@ JSON Format:
 
 **NOTE:** For simplicity, the remainder of this document describes the API without a workspace.
 
+## Tasks
+
+Several of the API calls detailed below are asynchronous. Each of these tasks will return an task identifier. This identifier is passed to the tasks API to perform status checks and cancel tasks.
+
+* content types: application/json
+* task/{taskId}/cancel (POST) - cancel the specified task
+* task/{taskId} (GET) - returns a json object representing the status of the task
+
+JSON Format:
+
+    { 
+       started: "07/04/2011 10:00:23",
+       finished: "Date stamp |  NULL",
+       note: "some sort of status message",
+       status: "PENDING | PROCESSING | COMPLETE | CANCEL_REQUESTED | CANCELED | FAILED"
+    }
+
 ## Sources
 
 Sources are the raw materials of the system. They can be added, edited and deleted. When a source is edited, all witnesses prepared from it will be regenerated. When a source is deleted, all derived witnesses will also be deleted.
