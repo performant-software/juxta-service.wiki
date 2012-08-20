@@ -35,7 +35,7 @@ JSON Format:
 
 ## Tasks
 
-Several of the API calls detailed below are asynchronous. Each of these tasks will return an task identifier. This identifier is passed to the tasks API to perform status checks and cancel tasks.
+Several of the API calls detailed below are asynchronous. Each of these tasks will return a task identifier. Passed this identifier to the tasks API to perform status checks and cancel tasks.
 
 * content types: application/json
 * task/{taskId}/cancel (POST) - cancel the specified task
@@ -71,19 +71,7 @@ If the post is a muitipart/form, it is required to have three parts:
     contentType: 'text/xml'.
     sourceFile: a file to uploaded as source
 
-* /source/{id} (PUT) - Payload is multipart/form with the following parts: sourceFile, sourceName and parallelSegmented. The first two are self explanatory. The parallelSegmented is a flag that tells the service that this source is encoded with TEI Parallel Segmentation. When set, all witnesses will be re-extracted from the source.
-* /source/{id}/status (GET) - When a source is updated, all witnesses prepared from it will be recreated asynchronously. Use this method to check the status of this process.
-
-Response Format:
-
-    { 
-       started: "07/04/2011 10:00:23",
-       finished: "Date stamp |  NULL",
-       note: "some sort of status message",
-       status: "PENDING | PROCESSING | COMPLETE | CANCEL_REQUESTED | CANCELED | FAILED"
-    }
-
-* /source/{id}/cancel (POST) - Cancel the process described above.
+* /source/{id} (PUT) - Used to update the content of an existing source. Payload is multipart/form with the following parts: sourceFile, sourceName and parallelSegmented. The first two are self explanatory. The parallelSegmented is a flag that tells the service that this source is encoded with TEI Parallel Segmentation. When set, all witnesses will be re-extracted from the source. Source updates are asynchronous. The associated task ID is returned as a plain text string from this call.
 * /source/{id}?range=0,100 (GET) - Range is optional, and controls how much of the source is returned. The response is either the plain text content of the source or a JSON object, depending upon the url extension or accepts setting of the request.
 
 JSON Format:
