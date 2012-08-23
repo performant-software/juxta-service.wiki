@@ -468,7 +468,7 @@ An alignment is a set of two related annotations.
 * content type: application/json
 * /set/{id}/alignment (POST) - Create alignments for all objects in the json array. Response is a count of alignments created.
 
-Code:
+JSON Format:
 
      [
         {
@@ -498,7 +498,42 @@ Code:
      Where annotations is a list of exactly 2 existing annotation IDs
      NOTE: editDistance is optional. In cases like a transposition / add / del, there is
                no edit distance and it can be left out
+     
+Alternate JSON Format (contains annotations inline):
 
+    [
+      {
+        "name": {
+            "namespace": "http://juxtasoftware.org/ns",
+            "localName": "change"
+        },
+        "editDistance": "5",
+        "annotations": [
+            {
+                "witnessId": 1,
+                "name": {
+                    "namespace": "http://juxtasoftware.org/ns",
+                    "localName": "token"
+                },
+                "range": {
+                    "start": 0,
+                    "end": 10
+                }
+            },
+            {
+                "witnessId": 2,
+                "name": {
+                    "namespace": "http://juxtasoftware.org/ns",
+                    "localName": "token"
+                },
+                "range": {
+                    "start": 4,
+                    "end": 10
+                }
+            }
+        ]
+      }
+    ]
 
 * /set/{id}/alignment/{id} (GET)
 * /set/{id}/alignment?range=0,500 (GET)
