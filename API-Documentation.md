@@ -363,7 +363,7 @@ JSON Format:
 
 * content types: text/html
 * /set/{setId}/view?mode=heatmap&base=3 (GET)
-* /set/{setId}/view?mode=sidebyside&witnesses=1,3 (GET)
+* /set/{setId}/view?mode=sidebyside&docs=1,3 (GET)
 
 Only available after the set has been tokenized and collated.
 
@@ -445,7 +445,7 @@ Code:
     ]
 
 
-* /set/{id}/witness/{id}/annotation (POST)
+* /set/{id}/witness/{id}/annotation (POST) - Create annotations for all objects in the json array. Response is a count of annotations created.
 
 Code:
 
@@ -466,7 +466,7 @@ Code:
 An alignment is a set of two related annotations.
 
 * content type: application/json
-* /set/{id}/alignment (POST)
+* /set/{id}/alignment (POST) - Create alignments for all objects in the json array. Response is a count of alignments created.
 
 Code:
 
