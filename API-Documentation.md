@@ -306,6 +306,39 @@ JSON Format:
       }
     ]
 
+## Search
+
+This API is used to locate exact matches within all documents in a given workspace.
+
+* content types: application/json
+* /search?q={search terms} (GET) - retrieves a set of hits grouped by resource type.
+
+JSON Format:
+
+    {
+      "sourceHits": [
+          {
+            "id": "7",
+            "hits": [
+                {
+                    "startOffset": 0,
+                    "endOffset": 4
+                }
+            ]
+          }
+      ],
+      "witnessHits": [
+        {
+            "id": "8",
+            "hits": [
+                {
+                    "startOffset": 0,
+                    "endOffset": 4
+                }
+            ]
+        }
+      ]
+    }
 ## Import Comparison Set
 
 This API is used to a comparison set including all sources, witnesses and XSLT from a single source. The source can either be a Juxta Desktop .JXT file or an XML file encoded with TEI Parallel Segmentation.
