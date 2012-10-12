@@ -308,7 +308,7 @@ JSON Format:
 
 ## Search
 
-This API is used to locate exact matches within all documents in a given workspace.
+This API is used to locate exact matches within all documents in a given workspace. If no workspace is specified, the search will be constrained to public resources.
 
 * content types: application/json
 * /search?q={search terms} (GET) - retrieves a set of hits grouped by resource type.
