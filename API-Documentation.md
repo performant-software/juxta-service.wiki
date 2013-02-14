@@ -265,7 +265,7 @@ JSON Format:
 
 Use this API to create, update, view and delete user annotations on existing alignments.
 
-* content types: application/json, text/html
+* content types: application/json
 * /set/{id}/annotation (GET) Get a list of annotations on the set.
 
 JSON Format:
@@ -298,6 +298,29 @@ JSON Format:
         "fragment": "...fragment from base..."
         }
       ]
+
+* /set/{id}/annotation (DELETE) Delete annotations on a set. With no query parameters specified, all annotations will be removed from the set. 
+Optional query parameters:
+base=id : Only delete annotation that have this witness as base
+range=x,y : (Must be used with base) Only delete annotations on the base that fall within the range specified.
+
+* /set/{id}/annotation (POST) Create or update an annotation on the set.
+
+JSON Format:
+
+    {
+      "baseId": "289",
+      "baseRange": {
+        "start": "10",
+        "end": "13"
+      },
+      "notes": [
+        {
+            "witnessId": "288",
+            "note": "xxx"
+        }
+      ]
+    }
 
 
 ## Resource info
