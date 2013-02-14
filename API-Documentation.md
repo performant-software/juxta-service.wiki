@@ -665,3 +665,30 @@ Code:
         },
         ...
     ]
+
+## Edition Builder
+
+Use this API to generate a skeletal edition from a comparison set. Output can be in HTML or DOCX.
+
+* /set/{id}/edition (POST) - Begin the process of creating an edition based on the settings in the JSON payload. The response to this POST is a JSON object containing information needed to track the progress of the edition creation, as well as a token used to retrieve the completed document.
+
+JSON Request Format:
+
+     { 
+         format: html|rtf,
+         lineNumFrequency: 5,
+         witnesses: [
+            { id: id, include: true|false, base: true|false, siglum: name }, ...
+         ]
+     }
+
+JSON Response Format:
+
+     {
+       "status": "RENDERING",
+       "taskId": "id",
+       "token": "token"
+     } 
+
+     The taskID is used to track rendering progress. When complete, the token is used to get the edition.
+
