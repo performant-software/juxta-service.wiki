@@ -675,8 +675,9 @@ Use this API to generate a skeletal edition from a comparison set. Output can be
 JSON Request Format:
 
      { 
-         format: html|rtf,
+         title: title,
          lineNumFrequency: 5,
+         numberBlankLines: true | false,
          witnesses: [
             { id: id, include: true|false, base: true|false, siglum: name }, ...
          ]
@@ -692,3 +693,7 @@ JSON Response Format:
 
      The taskID is used to track rendering progress. When complete, the token is used to get the edition.
 
+* /set/{id}/edition (GET) Get the edition. Two query parameters are required:
+token=t : The edition token returned by the POST.
+format=html|docx : The format in which to return the edition.
+ 
