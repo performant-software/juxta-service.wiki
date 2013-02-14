@@ -261,6 +261,45 @@ JSON Format:
 
     [wit_id_1, wit_id_2]
 
+## Comparison Set Annotations
+
+Use this API to create, update, view and delete user annotations on existing alignments.
+
+* content types: application/json, text/html
+* /set/{id}/annotation (GET) Get a list of annotations on the set.
+
+JSON Format:
+ 
+      Optional query params
+        base=id: only return annotations on alignments where the witness specified by this ID is base
+        range=x,x: Only return annotations made on the base within the range specified
+
+      [
+        {
+          "id": 17,
+          "setId": 87,
+          "baseId": 289,
+          "notes": [
+              {
+                "witnessId": 288,
+                "witnessName": "sample",
+                "note": "note body"
+            },
+            {
+                "witnessId": 287,
+                "witnessName": "sample 2",
+                "note": "note body"
+            }
+          ],
+        "baseRange": {
+            "start": 10,
+            "end": 13
+        },
+        "fragment": "...fragment from base..."
+        }
+      ]
+
+
 ## Resource info
 
 Use this API to get basic information about a resource when all you have is its id. **NOTE**: This call is different from all others. It does not accept a workspace as part of the URL.
