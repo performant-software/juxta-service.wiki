@@ -464,25 +464,6 @@ Only available after the set has been tokenized and collated.
 
 **IMPORTANT** - Retrieval of visualizations **may** be asynchronous. If the visualization data is not available at the time of the request, the response will be 'RENDERING {task_id}'. Use this task id with the task API to determine when the visualization is ready to be viewed. Once the status is COMPLETE, request the visualization data again. This time the full visualization will be returned.
 
-## Histogram
-
-Histogram is another form of a comparison set visualization. It does not return a fully realized HTML view of the visualization. Instead, it returns a raw set of JSON data that users of the API can transform into a visualization.
-
-* content types: application/json
-* /set/{setId}/histogram?base=3 (GET) - Get the histogram data for the specified set using a particular base witness id. Much like the other visualizations, this one can be asynchronous. If the data is not ready at request time, the response format will be different. Details below:
-
-JSON Format for pending histogram: 
-
-    { 'status': 'RENDERING', 'taskId': 'task_id'  }
-
-JSON Format for available histogram : 
-
-    {
-       "baseName": "base name", "histogram": [0.00, 0.50....]
-    }
-    NOTES: Each entry in the data represents a position in the base witness. 
-    The number indicates the intensity of change present at that location.
-
 ## Diff Fragment
 
 This API is used to retrieve an HTML encoded fragment of text that highlights differences between the base and other witnesses.
