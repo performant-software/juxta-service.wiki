@@ -276,27 +276,24 @@ JSON Format:
 
       [
         {
-          "id": 17,
+          "id": 7,
+          "groupId": 7,
           "setId": 87,
           "baseId": 289,
+          "baseRange": {
+              "start": 10,
+              "end": 13
+           },
           "notes": [
-              {
-                "witnessId": 288,
-                "witnessName": "sample",
-                "note": "note body"
-            },
-            {
-                "witnessId": 287,
-                "witnessName": "sample 2",
-                "note": "note body"
-            }
+             {
+                "id": 174,
+                "witnessId": 289,
+                "witnessName": "Roses_original",
+                "text": "fixed text",
+                "isGroup": true
+             }
           ],
-        "baseRange": {
-            "start": 10,
-            "end": 13
-        },
-        "fragment": "...fragment from base..."
-        }
+        }, ...
       ]
 
 * /set/{id}/annotation (DELETE) Delete annotations on a set. With no query parameters specified, all annotations will be removed from the set. 
