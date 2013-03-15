@@ -303,6 +303,7 @@ JSON Format:
 Optional query parameters:
 base=id : Only delete annotation that have this witness as base
 range=x,y : (Must be used with base) Only delete annotations on the base that fall within the range specified.
+witness : (Must be used with base and range) Only delete an annotation specific to this witness
 
 * /set/{id}/annotation (POST) Create or update an annotation on the set.
 
@@ -311,15 +312,12 @@ JSON Format:
     {
       "baseId": "289",
       "baseRange": {
-        "start": "10",
-        "end": "13"
+        "start": "26",
+        "end": "30"
       },
-      "notes": [
-        {
-            "witnessId": "288",
-            "note": "xxx"
-        }
-      ]
+      "witnessId": "287",
+      "note": "sample",
+      "isGroup": false
     }
 
 
