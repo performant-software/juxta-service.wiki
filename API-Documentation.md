@@ -642,6 +642,16 @@ Code:
         ...
     ]
 
+## TEI Parallel Segmentation Export
+
+Use this API to export a set in TEI Parallel Segmentation. Note that this export will only contain the main witness text and differences between other witnesses. Other data, such as notes, page breaks and line numbers will not be included.
+
+* /set/{id}/export?mode=teips&sync - Get the parallel segmentation output. 
+
+The sync param is optional. When included, the call will be synchronous; it will block while the data is generated and return XML as the result. When it is not excluded, there are two possible results from this call. If the export has previously been generated, the XML will be returned immediately.
+
+If not, the return will be 'EXPORTING {taskid}". Parse out the taskId and use the previously described Task API to track the status of the export. When complete, make another request to /export to get the XML.
+
 ## Edition Builder
 
 Use this API to generate a skeletal edition from a comparison set. Output can be in HTML or DOCX.
