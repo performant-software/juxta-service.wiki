@@ -653,7 +653,7 @@ The sync param is optional. When included, the call will be synchronous; it will
 
 If not, the return will be 'EXPORTING {taskid}". Parse out the taskId and use the previously described Task API to track the status of the export. When complete, make another request to /export to get the XML.
 
-## Edition Builder
+## Edition Starter
 
 Use this API to generate a skeletal edition from a comparison set. Output can be in HTML or DOCX.
 
