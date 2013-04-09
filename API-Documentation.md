@@ -663,7 +663,7 @@ JSON Request Format:
 
      { 
          title: title,
-         lineNumFrequency: 5,
+         lineFrequency: 5,
          numberBlankLines: true | false,
          witnesses: [
             { id: id, include: true|false, base: true|false, siglum: name }, ...
