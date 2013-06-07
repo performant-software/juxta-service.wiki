@@ -318,6 +318,18 @@ JSON Format:
     }
 
 
+## Exist
+
+Use this API to determine if a named resource exists in a workspace, and get its ID.
+
+* content types: application/json
+* /{type}/exist?name={name} (GET) Check if resource exists. Acceptable types: source, witness, set.
+
+JSON Format:
+
+      { "exists": true, "id": 123 }
+      { "exists": false }
+
 ## Resource info
 
 Use this API to get basic information about a resource when all you have is its id. **NOTE**: This call is different from all others. It does not accept a workspace as part of the URL.
