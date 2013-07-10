@@ -491,6 +491,27 @@ JSON Response:
     }]
     Each witness that has a difference relative to the base will have an entry in the array.
 
+## QNames
+
+This API is used to get a list of all the available qualified names. 
+
+* content types: application/json
+* /qnames
+
+JSON Response:
+
+    [
+      {
+        "namespace": "http://juxtasoftware.org/ns",
+        "localName": "token"
+      },
+      {
+        "namespace": "http://juxtasoftware.org/ns",
+        "localName": "transposition"
+      }
+    ]
+
+
 ## QName Filter
 
 A QName Filter is a named collection of annotation qualified names. It is used to filter the large volume of data that may be returned by the annotation requests that follow.
