@@ -55,7 +55,7 @@ JSON Format:
 Sources are the raw materials of the system. They can be added, edited and deleted. When a source is edited, all witnesses prepared from it will be regenerated. When a source is deleted, all derived witnesses will also be deleted.
 
 * content types: application/json, multipart/form
-* /source POST  - returns a json array of source IDs created
+* /source GET  - returns a json array of source IDs created
 
 If json is posted to this URL, the expected format is:
     
@@ -72,7 +72,7 @@ If the post is a muitipart/form, it is required to have three parts:
     sourceFile: a file to uploaded as source
 
 * /source/{id} (PUT) - Used to update the content of an existing source. Payload is multipart/form with the following parts: sourceFile, sourceName and parallelSegmented. The first two are self explanatory. The parallelSegmented is a flag that tells the service that this source is encoded with TEI Parallel Segmentation. When set, all witnesses will be re-extracted from the source. Source updates are asynchronous. The associated task ID is returned as a plain text string from this call.
-* /source/{id}?range=0,100 (GET) - Range is optional, and controls how much of the source is returned. The response is either the plain text content of the source or a JSON object, depending upon the url extension or accepts setting of the request.
+* /source/{id}.json?range=0,100 (GET) - Range is optional, and controls how much of the source is returned. The response is either the plain text content of the source or a JSON object, depending upon the url extension or accepts setting of the request.
 
 JSON Format:
 
