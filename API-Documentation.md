@@ -39,7 +39,7 @@ Several of the API calls detailed below are asynchronous. Each of these tasks wi
 
 * content types: application/json
 * task/{taskId}/cancel (POST) - cancel the specified task
-* task/{taskId} (GET) - returns a json object representing the status of the task
+* task/{taskId}/status (GET) - returns a json object representing the status of the task
 
 JSON Format:
 
